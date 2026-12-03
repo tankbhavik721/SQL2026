@@ -1159,10 +1159,93 @@ FROM Sales.Orders AS SO
 FULL JOIN Sales.OrdersArchive AS OSA
 ON SO.OrderID = OSA.OrderID
 
+--Set Operators to combine the row data of different table instead of combining the key column
+
+--conbine the data from employee and customers into one table
+
+-- types of set operator
+
+-- union operators without duplicate
+
+select * from Sales.Customers;
+
+select * from Sales.Employees
+
+select * from Sales.Orders
+
+select * from Sales.OrdersArchive
+
+select * from Sales.Products
+
+Select 
+    FirstName,
+    LastName
+
+from Sales.Customers
+
+union
+
+Select 
+    FirstName,
+    LastName
+
+from Sales.Employees
+
+--union all set operators will generator all data with duplicate value as well
+
+--combine the data from employee and customers into one table including duplicates 
+
+Select 
+    FirstName,
+    LastName
+
+from Sales.Customers
+
+union all
+
+Select 
+    FirstName,
+    LastName
+
+from Sales.Employees
+
+--except(minus) all set operators return unique rows in 1st table that are not in 2nd table 
+
+--find the employee who are not customers at the same time
+
+Select 
+    FirstName,
+    LastName
+
+from Sales.Customers
+
+except 
+Select 
+    FirstName,
+    LastName
+
+from Sales.Employees
+
+--intersect operator 
 
 
+Select 
+    FirstName,
+    LastName
+
+from Sales.Customers
+
+intersect 
+Select 
+    FirstName,
+    LastName
+
+from Sales.Employees
+
+-- combine all orders data into one table without duplicates.
+
+select * from Sales.Orders
 
 
-
-
+select * from Sales.OrdersArchive
 
