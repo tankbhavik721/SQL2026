@@ -1226,7 +1226,7 @@ Select
 
 from Sales.Employees
 
---intersect operator 
+--intersect operator (data exist in both table)
 
 
 Select 
@@ -1245,7 +1245,42 @@ from Sales.Employees
 -- combine all orders data into one table without duplicates.
 
 select * from Sales.Orders
-
-
+except 
 select * from Sales.OrdersArchive
 
+-- sql function 
+-- single row function
+-- 1st type manipulation function of single row function 
+
+-- concat function 
+
+Select 
+    first_name,
+    country,
+    CONCAT (first_name, ' ' , country) as Name_country
+
+
+from customers;
+
+-- lower and upper function 
+-- convert the first name into lower case and upper case
+
+Select 
+    first_name,
+    country,
+    CONCAT (first_name, ' ' , country) as Name_country,
+    lower (first_name) as low_name,
+    Upper (first_name) as Upper_name
+
+
+from customers;
+
+-- trim function 
+--find customers whose first name contains leading or trailing spaces 
+
+Select 
+    first_name
+
+from customers
+--where first_name !=TRIM (first_name)
+where len(first_name) != len(trim(first_name))
