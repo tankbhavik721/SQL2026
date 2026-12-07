@@ -1282,5 +1282,54 @@ Select
     first_name
 
 from customers
---where first_name !=TRIM (first_name)
-where len(first_name) != len(trim(first_name))
+where first_name !=TRIM (first_name)
+
+-- replace function 
+
+select 
+'123-456-7890' as old, 
+replace('123-456-7890','-','') as new 
+
+select 
+'report.txt' as old_name,
+REPLACE ('report.txt','.txt','.csv') as new_value 
+
+--calculation function 
+--LEN Function to find length of string of digit value
+
+-- calculate the length of each customer's first name
+
+select 
+    first_name,
+    LEN(trim(first_name)) as len_firstname
+from customers
+
+--string function 
+-- left and right string function 
+
+--retrieve the first two characters of each first name.
+
+select 
+    first_name,
+    LEFT (first_name,2) as first_2_char,
+        LEFT(trim(first_name),2) as first_2_char
+
+from customers 
+
+
+--retrieve the first two characters of each last name.
+
+select 
+    first_name,
+    right (first_name,2) as last_2_char
+        --right(trim(first_name),2) as first_2_char
+
+from customers 
+
+--retrieve a list of customers first name after removing the first characters.
+
+select 
+    first_name,
+    SUBSTRING(TRIM(first_name),2,LEN(first_name)) as sub_name
+
+from customers
