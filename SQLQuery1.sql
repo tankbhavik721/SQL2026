@@ -1333,3 +1333,34 @@ select
     SUBSTRING(TRIM(first_name),2,LEN(first_name)) as sub_name
 
 from customers
+
+-- number function of row level function
+
+select 
+    3.517,
+    ROUND (3.517,2) as round_2,
+    ROUND (3.517,1) as round_1,
+    ROUND (3.517,0) as round_0
+
+-- ABS Function to convert the data mismatch to correct format 
+
+select 
+    -10,
+    ABS(-10),
+    ABS(10)
+
+--Date and Time Function of row level function
+--Part Extraction 
+
+--date and time function
+
+select 
+    OrderDate,
+    CreationTime,
+    YEAR(CreationTime) Year,
+    Month(CreationTime) Month,
+    Day(CreationTime) Day
+from Sales.Orders
+
+
+
