@@ -1363,4 +1363,90 @@ select
 from Sales.Orders
 
 
+--datepart function (Part Extraction) to extract the data in the form of week wise or quarter wise.
+-- syntax - DATEPART(part,date)
 
+select 
+    OrderDate,
+    CreationTime,
+    DATEPART(YEAR,CreationTime) year_dp,
+    DATEPART(MONTH,CreationTime) month_dp,
+    DATEPART(DAY,CreationTime) day_dp,
+    DATEPART(QUARTER,CreationTime) Quarter_dp,
+    DATEPART(WEEK,CreationTime) week_dp,
+    DATEPART(HOUR,CreationTime) hour_dp,
+    DATEPART(MINUTE,CreationTime) minute_dp,
+    DATEPART(SECOND,CreationTime) second_dp,
+    YEAR(CreationTime) Year,
+    Month(CreationTime) Month,
+    Day(CreationTime) Day
+
+from Sales.Orders
+
+--datename function (Part Extraction) to extract the data but in string value
+-- syntax - DATENAME(part,date)
+
+
+select 
+    OrderDate,
+    CreationTime,
+    DATENAME(YEAR,CreationTime) year_dn,
+    DATENAME(MONTH,CreationTime) month_dn,
+    DATENAME(DAY,CreationTime) day_dn,
+    DATEPART(YEAR,CreationTime) year_dp,
+    DATEPART(MONTH,CreationTime) month_dp,
+    DATEPART(DAY,CreationTime) day_dp,
+    DATEPART(QUARTER,CreationTime) Quarter_dp,
+    DATEPART(WEEK,CreationTime) week_dp,
+    DATEPART(HOUR,CreationTime) hour_dp,
+    DATEPART(MINUTE,CreationTime) minute_dp,
+    DATEPART(SECOND,CreationTime) second_dp,
+    YEAR(CreationTime) Year,
+    Month(CreationTime) Month,
+    Day(CreationTime) Day
+
+from Sales.Orders
+
+-- Datetrunc to reset or minimise the information of perticular date or time
+
+select 
+    OrderDate,
+    CreationTime,
+    DATETRUNC(MINUTE,CreationTime) minute_dt,
+    DATETRUNC(MONTH,CreationTime) month_dt,
+    DATENAME(YEAR,CreationTime) year_dn,
+    DATENAME(MONTH,CreationTime) month_dn,
+    DATENAME(DAY,CreationTime) day_dn,
+    DATEPART(YEAR,CreationTime) year_dp,
+    DATEPART(MONTH,CreationTime) month_dp,
+    DATEPART(DAY,CreationTime) day_dp,
+    DATEPART(QUARTER,CreationTime) Quarter_dp,
+    DATEPART(WEEK,CreationTime) week_dp,
+    DATEPART(HOUR,CreationTime) hour_dp,
+    DATEPART(MINUTE,CreationTime) minute_dp,
+    DATEPART(SECOND,CreationTime) second_dp,
+    YEAR(CreationTime) Year,
+    Month(CreationTime) Month,
+    Day(CreationTime) Day
+
+from Sales.Orders
+
+-- EOMONTH to Get the last date by chnage the date from anything to last date of month
+
+select
+    OrderID,
+    CreationTime,
+    EOMONTH(CreationTime) EndofMonth,
+    DATETRUNC(MONTH,CreationTime) startofmonth
+    
+from Sales.Orders
+
+--how many orders were placed each years
+
+select 
+    COUNT(OrderDate),
+    Sales
+    
+
+from Sales.Orders
+group by count(OrderDate)
